@@ -1,5 +1,7 @@
 # Contatore
 
+**[Prova la demo online](https://ancry23.github.io/contatore-js/)**
+
 **Prova in locale** · Apri [`index.html`](index.html) nel browser dalla cartella del progetto.
 
 App web in JavaScript puro. Mostra **0** a ogni caricamento. Il pulsante **+** aumenta il valore di 1 e **−** lo diminuisce di 1, anche sotto lo zero.
@@ -30,5 +32,3 @@ I pulsanti nativi si possono selezionare con **Tab** e attivare con **Invio** o 
 | **Invio** su **−** e **Spazio** su **+** | Da `-1` si passa a `-2` e poi si torna a `-1` |
 | Ricarica | Il display torna a `0` |
 | Finestra larga 320 px | Nessuno scorrimento orizzontale, pulsanti funzionanti |
-
-La demo online verrà aggiunta dopo la pubblicazione.
