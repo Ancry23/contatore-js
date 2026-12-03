@@ -116,7 +116,7 @@ h1 span {
   cursor: pointer;
 }
 
-.counter-button.increase {
+#increase {
   border-color: var(--accent);
   color: #182312;
   background: var(--accent);
@@ -132,7 +132,72 @@ h1 span {
   transform: translateY(2px);
 }
 
-.counter-button:focus-visible {
+.counter :is(button, select, input):focus-visible {
   outline: 3px solid #e3dcff;
   outline-offset: 3px;
+}
+
+.counter-settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .75rem;
+  margin-top: .75rem;
+}
+
+.step-setting,
+.remember-setting {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 2.75rem;
+  padding: .3rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  color: var(--muted);
+}
+
+.step-setting {
+  justify-content: space-between;
+}
+
+.step-setting select {
+  min-height: 2.75rem;
+  padding-inline: .5rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  color: var(--text);
+  background: var(--display);
+  font: inherit;
+  cursor: pointer;
+}
+
+#reset {
+  min-height: 2.75rem;
+  border-radius: .75rem;
+  background: var(--display);
+  font-size: 1rem;
+}
+
+.remember-setting {
+  grid-column: 1 / -1;
+  cursor: pointer;
+}
+
+.remember-setting input {
+  flex: 0 0 auto;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.storage-status {
+  margin: .75rem 0 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.storage-status:empty {
+  margin: 0;
 }
