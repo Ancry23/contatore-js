@@ -1,6 +1,6 @@
 # Contatore
 
-**[Prova la demo online della versione base](https://ancry23.github.io/contatore-js/)**
+**[Prova la demo online](https://ancry23.github.io/contatore-js/)**
 
 Contatore interattivo in JavaScript puro. I pulsanti **+** e **−** modificano il valore, anche sotto lo zero.
 
