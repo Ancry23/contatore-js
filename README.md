@@ -4,7 +4,7 @@
 
 Contatore interattivo in JavaScript puro. I pulsanti **+** e **−** modificano il valore, anche sotto lo zero.
 
-![Contatore con valore 5, comandi −5 e +5, selettore del passo, Reset e opzione di salvataggio](img/contatore.png)
+![Contatore con valore 5, comandi −5 e +5, selettore del passo, Reset e interruttore di salvataggio attivo](img/contatore.png)
 
 ## Come si usa
 

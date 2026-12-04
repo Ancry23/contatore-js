@@ -57,11 +57,16 @@ function createCounter(container) {
 
   const remember = document.createElement('input');
   remember.type = 'checkbox';
+  remember.setAttribute('role', 'switch');
   remember.checked = savedValue !== null;
+
+  const rememberSwitch = document.createElement('span');
+  rememberSwitch.className = 'remember-switch';
+  rememberSwitch.setAttribute('aria-hidden', 'true');
 
   const rememberLabel = document.createElement('label');
   rememberLabel.className = 'remember-setting';
-  rememberLabel.append(remember, 'Ricorda il valore su questo browser');
+  rememberLabel.append('Ricorda il valore su questo browser', remember, rememberSwitch);
 
   const settings = document.createElement('div');
   settings.className = 'counter-settings';

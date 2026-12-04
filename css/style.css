@@ -179,17 +179,66 @@ h1 span {
 }
 
 .remember-setting {
+  position: relative;
   grid-column: 1 / -1;
+  justify-content: space-between;
+  line-height: 1.4;
   cursor: pointer;
 }
 
 .remember-setting input {
-  flex: 0 0 auto;
-  inline-size: 1.15rem;
-  block-size: 1.15rem;
+  position: absolute;
+  inset-inline-end: .75rem;
+  inline-size: 3rem;
+  block-size: 1.625rem;
   margin: 0;
-  accent-color: var(--accent);
+  opacity: 0;
   cursor: pointer;
+}
+
+.remember-switch {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  inline-size: 3rem;
+  block-size: 1.625rem;
+  padding-inline: .25rem;
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  background: var(--display);
+}
+
+.remember-switch::before {
+  content: '';
+  inline-size: 1.0625rem;
+  block-size: 1.0625rem;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.remember-setting input:checked + .remember-switch {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.remember-setting input:checked + .remember-switch::before {
+  transform: translateX(1.25rem);
+  background: #182312;
+}
+
+.remember-setting input:focus-visible + .remember-switch {
+  outline: 3px solid #e3dcff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .remember-switch {
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .remember-switch::before {
+    transition: transform 160ms ease, background-color 160ms ease;
+  }
 }
 
 .storage-status {
