@@ -2,13 +2,12 @@
 
 const STORAGE_KEY = 'contatore-js:value';
 
-function createButton(id, text, label = text) {
+function createButton(id, text) {
   const button = document.createElement('button');
   button.type = 'button';
   button.id = id;
   button.className = 'counter-button';
   button.textContent = text;
-  button.setAttribute('aria-label', label);
   return button;
 }
 
@@ -24,6 +23,7 @@ function readSavedValue() {
 function createCounter(container) {
   const savedValue = readSavedValue();
   let count = savedValue ?? 0n;
+  let stepSize;
 
   const label = document.createElement('span');
   label.id = 'value-label';
@@ -39,8 +39,8 @@ function createCounter(container) {
   display.className = 'counter-display';
   display.append(label, value);
 
-  const decrease = createButton('decrease', '−', 'Diminuisci di 1');
-  const increase = createButton('increase', '+', 'Aumenta di 1');
+  const decrease = createButton('decrease', '−');
+  const increase = createButton('increase', '+');
   const reset = createButton('reset', 'Reset');
   value.htmlFor.add(decrease.id, increase.id, reset.id);
 
@@ -49,11 +49,29 @@ function createCounter(container) {
   controls.append(decrease, increase);
 
   const step = document.createElement('select');
-  step.append(new Option('1', '1'), new Option('5', '5'));
+  step.append(new Option('1', '1'), new Option('5', '5'), new Option('Personalizzato', 'custom'));
 
   const stepLabel = document.createElement('label');
   stepLabel.className = 'step-setting';
   stepLabel.append('Passo', step);
+
+  const customStep = document.createElement('input');
+  customStep.type = 'text';
+  customStep.inputMode = 'numeric';
+  customStep.id = 'custom-step';
+
+  const customLabel = document.createElement('label');
+  customLabel.htmlFor = customStep.id;
+  customLabel.textContent = 'Passo personalizzato';
+
+  const stepHint = document.createElement('span');
+  stepHint.id = 'step-hint';
+  stepHint.textContent = 'Inserisci un numero intero maggiore di 0.';
+  customStep.setAttribute('aria-describedby', stepHint.id);
+
+  const customSetting = document.createElement('div');
+  customSetting.className = 'custom-step';
+  customSetting.append(customLabel, customStep, stepHint);
 
   const remember = document.createElement('input');
   remember.type = 'checkbox';
@@ -70,7 +88,7 @@ function createCounter(container) {
 
   const settings = document.createElement('div');
   settings.className = 'counter-settings';
-  settings.append(stepLabel, reset, rememberLabel);
+  settings.append(stepLabel, reset, customSetting, rememberLabel);
 
   const storageStatus = document.createElement('p');
   storageStatus.className = 'storage-status';
@@ -104,16 +122,30 @@ function createCounter(container) {
   }
 
   function changeValue(direction) {
-    setValue(count + direction * BigInt(step.value));
+    setValue(count + direction * stepSize);
   }
 
-  step.addEventListener('change', () => {
-    const suffix = step.value === '1' ? '' : step.value;
+  function renderStep() {
+    const isCustom = step.value === 'custom';
+    const rawStep = isCustom ? customStep.value.trim() : step.value;
+    stepSize = /^\d+$/.test(rawStep) ? BigInt(rawStep) : 0n;
+
+    const invalid = stepSize === 0n;
+    const suffix = stepSize > 1n && stepSize <= 999n ? String(stepSize) : '';
+    const action = invalid ? '' : ' di ' + stepSize;
+
+    customSetting.hidden = !isCustom;
+    customStep.setAttribute('aria-invalid', String(invalid && rawStep !== ''));
+    decrease.disabled = invalid;
+    increase.disabled = invalid;
     decrease.textContent = '−' + suffix;
     increase.textContent = '+' + suffix;
-    decrease.setAttribute('aria-label', 'Diminuisci di ' + step.value);
-    increase.setAttribute('aria-label', 'Aumenta di ' + step.value);
-  });
+    decrease.setAttribute('aria-label', 'Diminuisci' + action);
+    increase.setAttribute('aria-label', 'Aumenta' + action);
+  }
+
+  step.addEventListener('change', renderStep);
+  customStep.addEventListener('input', renderStep);
   decrease.addEventListener('click', () => changeValue(-1n));
   increase.addEventListener('click', () => changeValue(1n));
   reset.addEventListener('click', () => setValue(0n));
@@ -125,6 +157,7 @@ function createCounter(container) {
 
   container.classList.add('counter');
   container.append(display, controls, settings, storageStatus);
+  renderStep();
   renderValue();
 }
 

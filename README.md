@@ -4,11 +4,11 @@
 
 Contatore interattivo in JavaScript puro. I pulsanti **+** e **−** modificano il valore, anche sotto lo zero.
 
-![Contatore con valore 5, comandi −5 e +5, selettore del passo, Reset e interruttore di salvataggio attivo](img/contatore.png)
+![Contatore con passo personalizzato 7, pulsanti −7 e +7, Reset e salvataggio attivo](img/contatore.png)
 
 ## Come si usa
 
-- **Passo** imposta una variazione di 1 o 5 per ogni pressione di **+** o **−**.
+- **Passo** offre **1**, **5** e **Personalizzato**. Con **Personalizzato**, inserisci un numero intero maggiore di 0. I pulsanti **+** e **−** si attivano quando il numero è valido.
 - **Reset** riporta il valore a 0 e mantiene il passo selezionato.
 - **Ricorda il valore su questo browser** salva il valore corrente in `localStorage` e lo ripristina alla prossima apertura. Se disattivi l’opzione, il valore salvato viene rimosso e il prossimo caricamento parte da 0. Il passo predefinito è 1 a ogni apertura.
 
@@ -34,7 +34,8 @@ I controlli sono elementi nativi, raggiungibili con **Tab** e con un indicatore 
 | Prova | Risultato osservato |
 | --- | --- |
 | Avvio senza salvataggio | Valore 0 e passo 1 |
-| **+** e **−** con passo 1 o 5 | Il valore cambia del passo scelto, anche sotto lo zero |
+| **+** e **−** con passo 1, 5 o 7 personalizzato | Il valore cambia del passo scelto, anche sotto lo zero |
+| Passo personalizzato vuoto, nullo, negativo o decimale | I pulsanti **+** e **−** sono disattivati fino a quando il campo contiene un intero positivo |
 | **Reset** | Il display torna a 0 |
 | Salvataggio attivo e ricarica | Il browser ripristina il valore, anche quando è 0 |
 | Disattivazione del salvataggio e ricarica | Il valore corrente resta visibile fino alla ricarica, poi torna a 0 |

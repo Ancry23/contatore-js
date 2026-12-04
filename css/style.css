@@ -123,13 +123,18 @@ h1 span {
 }
 
 @media (hover: hover) {
-  .counter-button:hover {
+  .counter-button:enabled:hover {
     filter: brightness(1.13);
   }
 }
 
-.counter-button:active {
+.counter-button:enabled:active {
   transform: translateY(2px);
+}
+
+.counter-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
 }
 
 .counter :is(button, select, input):focus-visible {
@@ -157,11 +162,13 @@ h1 span {
 }
 
 .step-setting {
+  flex-wrap: wrap;
   justify-content: space-between;
 }
 
 .step-setting select {
   min-height: 2.75rem;
+  max-inline-size: 100%;
   padding-inline: .5rem;
   border: 1px solid var(--line);
   border-radius: .5rem;
@@ -169,6 +176,40 @@ h1 span {
   background: var(--display);
   font: inherit;
   cursor: pointer;
+}
+
+.custom-step {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+  padding: .65rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  color: var(--muted);
+}
+
+.custom-step:not([hidden]) {
+  display: grid;
+  gap: .45rem;
+}
+
+.custom-step input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-height: 2.75rem;
+  padding-inline: .65rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  color: var(--text);
+  background: var(--display);
+  font: inherit;
+}
+
+.custom-step input[aria-invalid="true"] {
+  border-color: #ffaaa2;
+}
+
+.custom-step span {
+  font-size: .875rem;
 }
 
 #reset {
